@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#090909;
+    font-family:'Cormorant Garamond', serif;
+    overflow:hidden;
+}
+
+/* Background glow */
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    radial-gradient(circle at top,#4b0d15 0%,transparent 45%);
+    opacity:.5;
+    z-index:-1;
+}
+
+/* Envelope */
+
+.wrapper{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.envelope{
+    width:280px;
+    height:180px;
+    position:relative;
+    cursor:pointer;
+    transition:.8s;
+}
+
+.back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#191919;
+    border-radius:8px;
+    box-shadow:0 0 35px rgba(255,0,0,.12);
+}
+
+.flap{
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:140px solid transparent;
+    border-right:140px solid transparent;
+    border-top:95px solid #2a2a2a;
+    transform-origin:top;
+    transition:1s ease;
+    z-index:5;
+}
+
+.seal{
+    position:absolute;
+    width:50px;
+    height:50px;
+    background:#7a0014;
+    border-radius:50%;
+    top:70px;
+    left:115px;
+    z-index:6;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:18px;
+    transition:.6s;
+}
+
+.text{
+    color:#c7b299;
+    text-align:center;
+    margin-top:30px;
+    letter-spacing:2px;
+    font-size:20px;
+}
+
+/* Letter */
+
+.paper{
+    position:absolute;
+    width:min(700px,90%);
+    height:80vh;
+    background:#efe5d3;
+    left:50%;
+    top:120%;
+    transform:translateX(-50%);
+    border-radius:12px;
+    padding:45px;
+    overflow-y:auto;
+    color:#2c1c18;
+    line-height:1.9;
+    font-size:24px;
+    opacity:0;
+    transition:1.3s;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+
+.paper::-webkit-scrollbar{
+    width:6px;
+}
+
+.paper::-webkit-scrollbar-thumb{
+    background:#7a0014;
+    border-radius:20px;
+}
+
+.open .flap{
+    transform: rotateX(180deg) translateY(-95px);
+    z-index: -1;
+
+}
+
+.open .seal{
+    opacity:0;
+}
+
+.open .paper{
+    top:50%;
+    transform:translate(-50%,-50%);
+    opacity:1;
+}
+
+#content{
+    white-space:pre-wrap;
+    opacity:0;
+    animation:fade 1.5s forwards;
+    animation-delay:1s;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper" id="wrapper">
+
+<div class="envelope" onclick="openLetter()">
+
+<div class="back"></div>
+
+<div class="flap"></div>
+
+<div class="seal">❤</div>
+
+<div class="text">
+Tap to Open
+</div>
+
+</div>
+
+<div class="paper">
+
+<div id="content">
+Helloo husband❤️
+Happyyyyy birthdayyyyy!!!! my cutuuuuuuu 
+Hehe I lovee youuu soo muchhh betuuu, and dunno 😭 but I was excited for your birthday June se hi, may se hi.. idk kabsee soch rhi thi ab ayega ab ayegaa, yayy finallyyy 😤 I love making you feel a little more special on these special days, mere liye toh humesha hi special ho, BEST HOOO!!!! MWAHHHH I JUST LOVE YOU SO MUCH itnaaaa thatt mere andar aisa kuch kuch hojata current aajata when I see your pics 😭❤️ and then I just wanna squeeeeezeeeee youuuu damn so muchhhwjwnshs
+I got the best partner kyuki mujhe apni kismat pe toh ittu sa bhi,🤏 ITTUUU SA BHI BHAROSA NAHIII 
+Pata nhi how did I even find you 😭😭😭 thankyou for always being with me, always being available for me no matter what, and thankyouuu for supporting me and encouraging me humesha whenever I feel down, I just know.. Rohan hai, he'll do something, my sukunii will surely help me, he does it everytime..iss baar bhi he will, AND YOU DO.  I'M GENUINELY VERY THANKFUL 
+And I'm also very proud of you, for handling everything so well, hume ache se baat start karte hue ek saal hogya h.. last year toh chale gye the exams ki wajah se fir birthday ke 1-2 din pehle aaye the, I just used to think ki ajao I just wanted to wish you happy birthday 😭 par aate hi nhi the gadhu -..- but aagye the jab I was very happyy. Tho wish me toh maine sirf happy birthday bola tha but andar se I was happy bohot zyada T-T Ofcccc I couldn't show my emotions -.- main kyu happy houngi dost ka birthday hi toh h.. but today, look at us >ᴗ< looooook at usss, I'M VERY HAPPY WITH YOU AND CAN SAY IT OUT LOUD 
+YOU ARE MINE✋
+And I'm yours 😋👉👈 
+Ohh sorry, emotions me beh gyi T-T HAPPYYYY BIRTHDAYYYY MYYY CUTUUUUUUEUEUEEEE 
+ye bolna tha zor se happy ho kr -.-"
+Bolna toh wo tha😋 apna future to set h (hihihihihihihihihi) shaadi toh hoke rahegi humari koi option nhi h, mere dimag ne Maan liya -.- I'm emotionally married to you😭😋 pata nhi if there's something like this TwT par mere dimag ne Maan liya h that you're my hubby and I'm your wifey and ab kuch nhi ho sakta, hogi toh sirf humari shaadi 😤 hehehehehehe
+Batao yaaarrr kitni baatein krti hu birthday se shaadi ke sapne 😭 par mujhe acha bhi lagta aise, kabhi kabhi ye moments aate h jab I can praise you, tell you how I feel, how I expect our future to be. Roz roz toh aisi baatein ofc nhi ho pati na.. And yeahh birthday bhi ek mauka h iss chiz ka 😭 and main toh shaatir biwi ;) gonna utilise it to say everything jo mere dil aur dimag me chalti h 🤭
+Ek toh itne cutuu se ho, baatein bhi cutuuu, bolte bhi cutuuuu jaisaa WHY IS YOUR NAME ROHAN!!??? Main toh cutu rakhdu bhaiii✋😭💞
+Waise toh maine humesha hi kaha h, I like your clingy behaviour, ekdamm merii jaan khajaoo par never leave me sit alone 😭 I want you around me, clinging to me..everytimeeee!!
+Arreyy xD "Jaan khajao" se samose yaad aagye
+Basss ab i want ki hum dono apni life me itnaaa sucessful bane and iss sari mehnat ke reward me agar hume future sath me spend krne ko mile, What will be better than this, Right? Sooooo bohottt sari blessings apne life me jo chahiye sab kuch achieve kroo meri bhi sari khushiyan lelo, bas stay happy 😭❣️ I love seeing you smile. You are my sari Khushi 😭 dunno what am I gonna offer you T-T I have nothing (ayo pls don't abandon me I'm your baby 🥺) 
+but jokes aside, bohot mehnat kro, Idc about anything, just your happiness.. career academics ye toh bas life ka ek part h jaha lagta h ki ye karliya toh haa ab jo chahe wo kar sakta hu main.. I want you to think ki jo chaho wo kar sakte ho, I'll be a part of your journey, ups and downs ayenge.. dono ko thodu thodu compromise bhi krna hoga but at the end, everything's gonna be worth it. Hum sath honge, as a happy family❤️ 
+Mere liye toh.. you are a star on that cloudy night, wo ek star jo sare badalon ke bich me bhi shine krta h, sari problems sari tension sare logo se kayi badhkar, above everything.. everyone, in my life and you will be holding that position forever. Iss janam me toh merese peecha nhi choot rha 🫵🙄 SAMJHE TINGU 
+Hehe I loveee youuuu soooooo muchhhh, kabhi kabhi everything feels so surreal.. and I start thinking.. huh? This is me? This is how I'm "living" my life right now? Sab kuch..everything has become bohot bohottt bohotttt achaaaa, after actually knowing you. THE BEST AND MY FAVOURITE PERSON💛
+I still cannot forget your texts and that casual proposal 😭😭😭 mujhe hasi bhi aati and pyaar toh bohot ata but imagine saying I love you to a girl who likes you!?😭 AND YOU WERE LIKE "Wasn't it obvious?" BRUH NO, IT WASN'T!? you used to confuse me with your words a lot T-T 
+Everytime you used to do something cute or just anything I like..T-T (mujhe toh kuch bhi krte ho sab pasand ata, pyara lagta ✋😭) I used to think about it late nights "he likes me?" Then fir khudo samjhao ki nahh bas he's being sweet, he's being nice, kind... that's alllll and thodu thodu embarrassing bhi lagta tha and bura bhi T-T and ek waqt tha jab ye chize bhi dimag me ayi ki "what if I ruined our friendship?...what if he won't even like me as a friend now? He won't talk to me" blah blah (although I have already told you the purpose of confessing thaattt early 😭) par still hu toh main bhi bacchi hi (aapki 👉👈)  ye chize sochna toh jayaz tha -.-" sabko lagta hoga But I HAVE A MESSAGE FOR THAT PAST WALI BHAVYA!!!
+(Oyeee you have himm nowww eheheheh🤭) 
+And message to this present wala Rohan (my dumbo sukuni) is thatttt jab tak main zinda hu jaane toh kahi nhi de rhi -.- yaad rakhna!! and I love youuu.. USS TIME SE TOH BOHOT ZYADA LOVE YOU LOVE YOU I LOVEEEEE YOU MOREEEEE
+MOREEEE THAN ANYONE IN MY LIFE, MOREEEE THAN I LOVED YOU YESTERDAY, LAST MONTH OR LAST YEAR
+I wanna be with you for the rest of my life, in your every birthday, celebrate your every special day or every moment that makes you happy. Ofc there are.. bohot sari chizen that can make you happy, I wanna be a part of all those moments.
+I pray for your achi health and achi life ahead (mere sath 😒 yeahh you can call me a lil selfish) JUST KIDDING (I'm not) Bohottt saree prayers and blessings, apni sari wishes fulfill kro, sari chize jo life me chahiye unke liye kaam krne ki himmat and courage mile and humesha happy happy rho (˶˃ ᗜ ˂˶)
+Kyukiiii...!!!!
+ happpyyy sukunii= happyyy vittuuu
+And happy vittu= happy wife, happy life <(  •̀⤙•́  )> SAMJHE KYAAA 
+Hehe so bas yahi ki humesha khush rho and onceee again HAPPYYYYY BIRTHDAYYYYY MYYYY BOYFIEEEEE❣️ 
+I loveee youuuu sooo muchhh moreeeee my hubbyyy mwahhhmwahhh
+
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+function openLetter(){
+document.getElementById("wrapper").classList.add("open");
+}
+</script>
+
+</body>
+</html>
